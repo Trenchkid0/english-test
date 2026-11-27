@@ -183,7 +183,7 @@ func testQuestionDedupeKey(q question) string {
 	return prompt
 }
 
-const userQuestionCooldownSessions = 5
+const userQuestionCooldownSessions = 10
 
 func recentUserCooldownQuestionKeys(ctx context.Context, queryer questionBankQuerier, uid int64, sessionLimit int) (map[string]struct{}, error) {
 	if uid <= 0 || sessionLimit <= 0 {
@@ -241,7 +241,7 @@ func (a *app) selectBankQuestions(ctx context.Context, queryer questionBankQueri
 			typeClause = "type IN (?,?,?)"
 			queryArgs = []any{input.Level, input.IELTSTarget, "fill_blank", "fill_in_blank", "fill_in_the_blank"}
 		}
-		candidateLimit := max(200, needed[typ]*4)
+		candidateLimit := max(400, len(cooldownKeys)+needed[typ]*4)
 		queryArgs = append(queryArgs, candidateLimit)
 		rows, err := queryer.QueryContext(ctx, `SELECT question_json, source
 			FROM question_bank
@@ -291,7 +291,7 @@ func (a *app) selectBankQuestions(ctx context.Context, queryer questionBankQueri
 		shuffleQuestions(freshAuthentic)
 		shuffleQuestions(cooldownAuthentic)
 
-		// Prioritize fresh authentic questions (outside the 5-session cooldown)
+		// Prioritize fresh authentic questions (outside the 10-session cooldown)
 		typePool := append(freshAuthentic, cooldownAuthentic...)
 
 		byType[typ] = typePool

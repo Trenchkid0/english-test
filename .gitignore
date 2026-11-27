@@ -21,5 +21,6 @@ data/questions/*
 !data/questions/curated_batch12_expansion.json
 !data/questions/authentic_15000_final.json
 !data/questions/authentic_3000_exam_set.json
+!data/questions/ielts_unique_900_band5_to_9.json
 !data/questions/README.md
 *.log

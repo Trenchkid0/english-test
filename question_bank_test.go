@@ -124,7 +124,7 @@ func TestTestQuestionDedupeKey(t *testing.T) {
 }
 
 func TestUserQuestionCooldownConstant(t *testing.T) {
-	if userQuestionCooldownSessions != 5 {
-		t.Fatalf("expected 5 sessions cooldown, got %d", userQuestionCooldownSessions)
+	if userQuestionCooldownSessions != 10 {
+		t.Fatalf("expected 10 sessions cooldown, got %d", userQuestionCooldownSessions)
 	}
 }
