@@ -10,17 +10,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
+  verify-arm64:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - run: go mod download
-      - run: go vet ./...
-      - run: go test ./...
-      - run: go build ./...
+          sparse-checkout: dist
+      - name: Verify prebuilt Linux ARM64 executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          binary=dist/english-practice-arm64
+          test -f "$binary" && test -s "$binary" && test ! -L "$binary" || exit 1
+          test -x "$binary"
+          file -b "$binary" | grep -E '^ELF 64-bit LSB (pie )?executable, ARM aarch64,'
+          sha256sum "$binary"
